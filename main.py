@@ -14,10 +14,11 @@ app = FastAPI(
     version="1.0.0"
 )
 
-# CORS Configuration for local Next.js frontend development
+# CORS Configuration for local Next.js frontend development and production deployments
 origins = [
     "http://localhost:3000",
     "http://127.0.0.1:3000",
+    "https://testrundashboard.vercel.app",
 ]
 
 app.add_middleware(
