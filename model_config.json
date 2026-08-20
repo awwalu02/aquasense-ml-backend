@@ -1,0 +1,40 @@
+{
+  "model_name": "OutbreakLSTM",
+  "version": "1.0.0",
+  "date_created": "2026-08-19",
+  "framework": "PyTorch 2.13.0+cpu",
+  "training_dataset": "balanced_synthetic_african_catfish_ESC_dataset.csv",
+  "sequence_length": 7,
+  "feature_order": [
+    "temperature_c",
+    "dissolved_oxygen_mg_l",
+    "ph",
+    "ammonia_mg_l",
+    "turbidity_ntu",
+    "feeding_score",
+    "abnormal_behavior"
+  ],
+  "provisional_threshold": 0.5,
+  "threshold_selection_rationale": "Selected as a provisional operational threshold prioritizing high recall (93.10%) while reducing false alarms (132 FP) compared to 0.30 threshold (154 FP). 0.60 gives highest F1-score (0.2959) but lowers recall to 86.21%. 0.50 provides a practical early-warning operating point.",
+  "output_meaning": "Predicted probability of Enteric Septicemia of Catfish (ESC) outbreak on the next day given a 7-day feature sequence. Values >= 0.50 trigger an outbreak warning.",
+  "preprocessing_requirements": {
+    "daily_aggregation": {
+      "environmental_features": "mean",
+      "abnormal_behavior": "max"
+    },
+    "sequence_window": "7 consecutive daily observations",
+    "scaling": "StandardScaler transform applied per 2D feature row"
+  },
+  "test_performance_at_provisional_threshold": {
+    "accuracy": 0.6891,
+    "precision": 0.1698,
+    "recall": 0.931,
+    "f1_score": 0.2872,
+    "true_positives": 27,
+    "false_positives": 132,
+    "true_negatives": 270,
+    "false_negatives": 2,
+    "roc_auc": 0.8156,
+    "pr_auc": 0.2004
+  }
+}
