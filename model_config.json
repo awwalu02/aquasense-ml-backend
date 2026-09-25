@@ -1,40 +1,228 @@
 {
   "model_name": "OutbreakLSTM",
-  "version": "1.0.0",
-  "date_created": "2026-08-19",
+  "version": "2.0.0-transparency",
+  "date_created": "2026-09-22",
   "framework": "PyTorch 2.13.0+cpu",
-  "training_dataset": "balanced_synthetic_african_catfish_ESC_dataset.csv",
+  "training_dataset": "balanced_synthetic_african_catfish_ESC_dataset_transparency.csv",
   "sequence_length": 7,
   "feature_order": [
     "temperature_c",
     "dissolved_oxygen_mg_l",
     "ph",
     "ammonia_mg_l",
-    "turbidity_ntu",
+    "transparency_cm",
     "feeding_score",
     "abnormal_behavior"
   ],
   "provisional_threshold": 0.5,
-  "threshold_selection_rationale": "Selected as a provisional operational threshold prioritizing high recall (93.10%) while reducing false alarms (132 FP) compared to 0.30 threshold (154 FP). 0.60 gives highest F1-score (0.2959) but lowers recall to 86.21%. 0.50 provides a practical early-warning operating point.",
-  "output_meaning": "Predicted probability of Enteric Septicemia of Catfish (ESC) outbreak on the next day given a 7-day feature sequence. Values >= 0.50 trigger an outbreak warning.",
-  "preprocessing_requirements": {
-    "daily_aggregation": {
-      "environmental_features": "mean",
-      "abnormal_behavior": "max"
-    },
-    "sequence_window": "7 consecutive daily observations",
-    "scaling": "StandardScaler transform applied per 2D feature row"
+  "threshold_selection_rationale": "Selected 0.50 operational threshold for early warning outbreak risk (Recall: 75.86%, Precision: 18.03%, F1: 0.2914).",
+  "output_meaning": "Predicted probability of ESC outbreak on next day given 7-day feature sequence. Values >= 0.50 trigger outbreak warning.",
+  "training_metadata": {
+    "random_seed": 42,
+    "total_epochs": 31,
+    "best_epoch": 16,
+    "best_val_loss": 0.8455,
+    "early_stopping_triggered": true
   },
   "test_performance_at_provisional_threshold": {
-    "accuracy": 0.6891,
-    "precision": 0.1698,
-    "recall": 0.931,
-    "f1_score": 0.2872,
-    "true_positives": 27,
-    "false_positives": 132,
-    "true_negatives": 270,
-    "false_negatives": 2,
-    "roc_auc": 0.8156,
-    "pr_auc": 0.2004
-  }
+    "accuracy": 0.7517,
+    "precision": 0.1803,
+    "recall": 0.7586,
+    "f1_score": 0.2914,
+    "true_positives": 22,
+    "false_positives": 100,
+    "true_negatives": 302,
+    "false_negatives": 7,
+    "roc_auc": 0.7991,
+    "pr_auc": 0.1749
+  },
+  "threshold_sweep_results": [
+    {
+      "threshold": 0.1,
+      "accuracy": 0.5545243619489559,
+      "precision": 0.12442396313364056,
+      "recall": 0.9310344827586207,
+      "f1_score": 0.21951219512195122,
+      "tp": 27,
+      "fp": 190,
+      "tn": 212,
+      "fn": 2
+    },
+    {
+      "threshold": 0.15,
+      "accuracy": 0.6009280742459396,
+      "precision": 0.13333333333333333,
+      "recall": 0.896551724137931,
+      "f1_score": 0.23214285714285715,
+      "tp": 26,
+      "fp": 169,
+      "tn": 233,
+      "fn": 3
+    },
+    {
+      "threshold": 0.2,
+      "accuracy": 0.6310904872389791,
+      "precision": 0.14285714285714285,
+      "recall": 0.896551724137931,
+      "f1_score": 0.24644549763033174,
+      "tp": 26,
+      "fp": 156,
+      "tn": 246,
+      "fn": 3
+    },
+    {
+      "threshold": 0.25,
+      "accuracy": 0.6566125290023201,
+      "precision": 0.14792899408284024,
+      "recall": 0.8620689655172413,
+      "f1_score": 0.25252525252525254,
+      "tp": 25,
+      "fp": 144,
+      "tn": 258,
+      "fn": 4
+    },
+    {
+      "threshold": 0.3,
+      "accuracy": 0.679814385150812,
+      "precision": 0.15286624203821655,
+      "recall": 0.8275862068965517,
+      "f1_score": 0.25806451612903225,
+      "tp": 24,
+      "fp": 133,
+      "tn": 269,
+      "fn": 5
+    },
+    {
+      "threshold": 0.35,
+      "accuracy": 0.7006960556844548,
+      "precision": 0.15753424657534246,
+      "recall": 0.7931034482758621,
+      "f1_score": 0.26285714285714284,
+      "tp": 23,
+      "fp": 123,
+      "tn": 279,
+      "fn": 6
+    },
+    {
+      "threshold": 0.4,
+      "accuracy": 0.7169373549883991,
+      "precision": 0.16546762589928057,
+      "recall": 0.7931034482758621,
+      "f1_score": 0.27380952380952384,
+      "tp": 23,
+      "fp": 116,
+      "tn": 286,
+      "fn": 6
+    },
+    {
+      "threshold": 0.45,
+      "accuracy": 0.7424593967517401,
+      "precision": 0.1796875,
+      "recall": 0.7931034482758621,
+      "f1_score": 0.2929936305732484,
+      "tp": 23,
+      "fp": 105,
+      "tn": 297,
+      "fn": 6
+    },
+    {
+      "threshold": 0.5,
+      "accuracy": 0.7517401392111369,
+      "precision": 0.18032786885245902,
+      "recall": 0.7586206896551724,
+      "f1_score": 0.2913907284768212,
+      "tp": 22,
+      "fp": 100,
+      "tn": 302,
+      "fn": 7
+    },
+    {
+      "threshold": 0.55,
+      "accuracy": 0.765661252900232,
+      "precision": 0.18421052631578946,
+      "recall": 0.7241379310344828,
+      "f1_score": 0.2937062937062937,
+      "tp": 21,
+      "fp": 93,
+      "tn": 309,
+      "fn": 8
+    },
+    {
+      "threshold": 0.6,
+      "accuracy": 0.777262180974478,
+      "precision": 0.18095238095238095,
+      "recall": 0.6551724137931034,
+      "f1_score": 0.2835820895522388,
+      "tp": 19,
+      "fp": 86,
+      "tn": 316,
+      "fn": 10
+    },
+    {
+      "threshold": 0.65,
+      "accuracy": 0.8004640371229699,
+      "precision": 0.2,
+      "recall": 0.6551724137931034,
+      "f1_score": 0.3064516129032258,
+      "tp": 19,
+      "fp": 76,
+      "tn": 326,
+      "fn": 10
+    },
+    {
+      "threshold": 0.7,
+      "accuracy": 0.8120649651972158,
+      "precision": 0.19767441860465115,
+      "recall": 0.5862068965517241,
+      "f1_score": 0.2956521739130435,
+      "tp": 17,
+      "fp": 69,
+      "tn": 333,
+      "fn": 12
+    },
+    {
+      "threshold": 0.75,
+      "accuracy": 0.8329466357308585,
+      "precision": 0.2054794520547945,
+      "recall": 0.5172413793103449,
+      "f1_score": 0.29411764705882354,
+      "tp": 15,
+      "fp": 58,
+      "tn": 344,
+      "fn": 14
+    },
+    {
+      "threshold": 0.8,
+      "accuracy": 0.8561484918793504,
+      "precision": 0.17647058823529413,
+      "recall": 0.3103448275862069,
+      "f1_score": 0.225,
+      "tp": 9,
+      "fp": 42,
+      "tn": 360,
+      "fn": 20
+    },
+    {
+      "threshold": 0.85,
+      "accuracy": 0.8816705336426914,
+      "precision": 0.10714285714285714,
+      "recall": 0.10344827586206896,
+      "f1_score": 0.10526315789473684,
+      "tp": 3,
+      "fp": 25,
+      "tn": 377,
+      "fn": 26
+    },
+    {
+      "threshold": 0.9,
+      "accuracy": 0.9234338747099768,
+      "precision": 0.16666666666666666,
+      "recall": 0.034482758620689655,
+      "f1_score": 0.05714285714285714,
+      "tp": 1,
+      "fp": 5,
+      "tn": 397,
+      "fn": 28
+    }
+  ]
 }

@@ -51,7 +51,7 @@ class ESCInferencePipeline:
         "dissolved_oxygen_mg_l",
         "ph",
         "ammonia_mg_l",
-        "turbidity_ntu",
+        "transparency_cm",
         "feeding_score",
         "abnormal_behavior"
     ]

@@ -16,7 +16,7 @@ def run_tests():
     print("✔ Pipeline initialized successfully from saved artifacts.")
 
     # 2. Extract real 7-day test sequence from dataset
-    df = pd.read_csv("balanced_synthetic_african_catfish_ESC_dataset.csv")
+    df = pd.read_csv("balanced_synthetic_african_catfish_ESC_dataset_transparency.csv")
     df["timestamp"] = pd.to_datetime(df["timestamp"])
     df["date"] = df["timestamp"].dt.date
 
@@ -28,7 +28,7 @@ def run_tests():
             "dissolved_oxygen_mg_l": "mean",
             "ph": "mean",
             "ammonia_mg_l": "mean",
-            "turbidity_ntu": "mean",
+            "transparency_cm": "mean",
             "feeding_score": "mean",
             "abnormal_behavior": "max"
         })
@@ -48,7 +48,7 @@ def run_tests():
             "dissolved_oxygen_mg_l": float(row["dissolved_oxygen_mg_l"]),
             "ph": float(row["ph"]),
             "ammonia_mg_l": float(row["ammonia_mg_l"]),
-            "turbidity_ntu": float(row["turbidity_ntu"]),
+            "transparency_cm": float(row["transparency_cm"]),
             "feeding_score": float(row["feeding_score"]),
             "abnormal_behavior": int(row["abnormal_behavior"])
         })

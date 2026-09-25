@@ -1,0 +1,29 @@
+{
+  "project_name": "ESC Aquaculture ML Project",
+  "task": "Synthetic Transparency Feature Generation",
+  "dataset_version": "1.0.0-transparency",
+  "creation_timestamp": "2026-09-22T07:38:30+01:00",
+  "source_dataset": "balanced_synthetic_african_catfish_ESC_dataset.csv",
+  "output_dataset": "balanced_synthetic_african_catfish_ESC_dataset_transparency.csv",
+  "random_seed": 42,
+  "transparency_bounds": {
+    "min_cm": 10.0,
+    "max_cm": 60.0,
+    "modeling_note": "Synthetic modeling assumption representing typical Secchi disk transparency depth range (cm) for African catfish pond aquaculture."
+  },
+  "generation_formula": {
+    "description": "Multivariate synthetic model combining non-linear logarithmic turbidity inverse, ammonia effect, dissolved oxygen effect, static pond-level offsets, and zero-mean Gaussian noise.",
+    "turbidity_base_formula": "t_base = 92.0 - 19.0 * ln(turbidity_ntu)",
+    "ammonia_effect_formula": "ammonia_effect = -15.0 * (ammonia_mg_l - 0.048)",
+    "do_effect_formula": "do_effect = +1.2 * (dissolved_oxygen_mg_l - 4.97)",
+    "pond_offset_range_cm": [-2.5, 2.5],
+    "gaussian_noise_std_cm": 1.5,
+    "rounding_decimals": 1
+  },
+  "excluded_columns_for_leakage_prevention": [
+    "esc_status",
+    "synthetic_esc_probability",
+    "risk_score",
+    "mortality_event"
+  ]
+}
