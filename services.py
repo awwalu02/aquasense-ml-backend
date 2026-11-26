@@ -122,7 +122,8 @@ def get_observations(
     pond_id: Optional[str] = None,
     date_from: Optional[str] = None,
     date_to: Optional[str] = None,
-    limit: int = 500
+    limit: int = 500,
+    order: str = "asc"
 ) -> List[ObservationModel]:
     query = db.query(ObservationModel)
     if pond_id:
@@ -131,7 +132,11 @@ def get_observations(
         query = query.filter(ObservationModel.date >= date_from)
     if date_to:
         query = query.filter(ObservationModel.date <= date_to)
-    return query.order_by(ObservationModel.date.asc()).limit(limit).all()
+    if order == "desc":
+        query = query.order_by(ObservationModel.date.desc(), ObservationModel.id.desc())
+    else:
+        query = query.order_by(ObservationModel.date.asc(), ObservationModel.id.asc())
+    return query.limit(limit).all()
 
 # ============================================================
 # PREDICTION & ML INTEGRATION SERVICES
@@ -202,7 +207,7 @@ def predict_from_db_observations(
     observations = (
         db.query(ObservationModel)
         .filter(ObservationModel.pond_id == pond_id)
-        .order_by(ObservationModel.date.desc())
+        .order_by(ObservationModel.date.desc(), ObservationModel.id.desc())
         .limit(7)
         .all()
     )

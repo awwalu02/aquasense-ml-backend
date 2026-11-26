@@ -1,9 +1,35 @@
+import os
 import json
 import pandas as pd
 from fastapi.testclient import TestClient
+
+if "DATABASE_URL" not in os.environ:
+    os.environ["DATABASE_URL"] = "sqlite:///./test_api_esc.db"
+
 from main import app
+from database import engine, Base
 
 client = TestClient(app)
+
+
+def setup_module(module):
+    Base.metadata.drop_all(bind=engine)
+    Base.metadata.create_all(bind=engine)
+
+
+def teardown_module(module):
+    Base.metadata.drop_all(bind=engine)
+    engine.dispose()
+    if os.path.exists("test_api_esc.db"):
+        try:
+            os.remove("test_api_esc.db")
+        except Exception:
+            pass
+
+
+def test_ml_inference_api():
+    run_api_tests()
+
 
 def run_api_tests():
     print("==========================================")

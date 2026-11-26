@@ -12,9 +12,12 @@ import numpy as np
 import pandas as pd
 from scipy.stats import pearsonr, spearmanr
 
-CONFIG_FILE = "Model/transparency_generation_config.json"
-SOURCE_CSV = "Model/balanced_synthetic_african_catfish_ESC_dataset.csv"
-OUTPUT_CSV = "Model/balanced_synthetic_african_catfish_ESC_dataset_transparency.csv"
+# Resolve paths relative to this script's directory so the script works
+# regardless of the working directory it is invoked from.
+_DIR = os.path.dirname(os.path.abspath(__file__))
+CONFIG_FILE = os.path.join(_DIR, "transparency_generation_config.json")
+SOURCE_CSV = os.path.join(_DIR, "balanced_synthetic_african_catfish_ESC_dataset.csv")
+OUTPUT_CSV = os.path.join(_DIR, "balanced_synthetic_african_catfish_ESC_dataset_transparency.csv")
 
 def run_generation_and_validation():
     # 1. Load Config

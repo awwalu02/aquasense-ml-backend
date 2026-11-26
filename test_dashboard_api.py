@@ -19,11 +19,13 @@ def setup_module(module):
 
 def teardown_module(module):
     Base.metadata.drop_all(bind=engine)
-    if os.path.exists("test_esc_aquaculture.db"):
-        try:
-            os.remove("test_esc_aquaculture.db")
-        except Exception:
-            pass
+    engine.dispose()
+    for db_file in ("test_esc_aquaculture.db", "test_api_esc.db"):
+        if os.path.exists(db_file):
+            try:
+                os.remove(db_file)
+            except Exception:
+                pass
 
 def test_health_check():
     res = client.get("/api/v1/health")
@@ -211,6 +213,24 @@ def test_legacy_predict_endpoint_and_validation():
     }
     res_6 = client.post("/predict", json=invalid_6)
     assert res_6.status_code in [400, 422]
+
+
+def test_latest_observation_order_and_pond_delete():
+    # Descending order returns the newest date first
+    res_desc = client.get("/api/v1/ponds/Pond_Test01/observations?limit=1&order=desc")
+    assert res_desc.status_code == 200
+    latest_obs = res_desc.json()
+    assert len(latest_obs) == 1
+    assert latest_obs[0]["date"] == "2026-08-07"
+
+    # Deleting a pond removes it from listing and cascades observations/predictions
+    res_del = client.delete("/api/v1/ponds/Pond_Test01")
+    assert res_del.status_code == 204
+    res_get = client.get("/api/v1/ponds/Pond_Test01")
+    assert res_get.status_code == 404
+    res_obs = client.get("/api/v1/ponds/Pond_Test01/observations")
+    assert res_obs.status_code == 200
+    assert res_obs.json() == []
 
 def run_tests_directly():
     print("==========================================")

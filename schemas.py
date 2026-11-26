@@ -19,10 +19,10 @@ class HealthResponse(BaseModel):
 # POND SCHEMAS
 # ============================================================
 class PondCreate(BaseModel):
-    pond_id: str = Field(..., description="Unique pond identifier e.g. Pond_A03", example="Pond_A03")
-    name: str = Field(..., description="Human readable pond name e.g. North Alpha Pond", example="North Alpha Pond")
-    location: Optional[str] = Field(default="Sector A", description="Physical pond location", example="Sector A")
-    status: Optional[str] = Field(default="active", description="Status: 'active' or 'inactive'", example="active")
+    pond_id: str = Field(..., description="Unique pond identifier e.g. Pond_A03", json_schema_extra={"example": "Pond_A03"})
+    name: str = Field(..., description="Human readable pond name e.g. North Alpha Pond", json_schema_extra={"example": "North Alpha Pond"})
+    location: Optional[str] = Field(default="Sector A", description="Physical pond location", json_schema_extra={"example": "Sector A"})
+    status: Optional[str] = Field(default="active", description="Status: 'active' or 'inactive'", json_schema_extra={"example": "active"})
 
 class PondUpdate(BaseModel):
     name: Optional[str] = None
@@ -44,20 +44,20 @@ class PondResponse(BaseModel):
 # OBSERVATION SCHEMAS
 # ============================================================
 class DailyReading(BaseModel):
-    date: str = Field(..., description="Date of reading in YYYY-MM-DD format", example="2026-08-01")
-    temperature_c: float = Field(..., description="Water temperature in degrees Celsius", example=29.4)
-    dissolved_oxygen_mg_l: float = Field(..., description="Dissolved oxygen in mg/L", example=4.6)
-    ph: float = Field(..., description="pH level of pond water", example=6.9)
-    ammonia_mg_l: float = Field(..., description="Ammonia level in mg/L", example=0.05)
-    transparency_cm: float = Field(..., description="Water transparency in cm", example=27.5)
-    feeding_score: float = Field(..., description="Feeding score (0.0 to 1.0)", example=0.98)
-    abnormal_behavior: int = Field(..., description="Abnormal behavior score (0 or 1)", example=0)
+    date: str = Field(..., description="Date of reading in YYYY-MM-DD format", json_schema_extra={"example": "2026-08-01"})
+    temperature_c: float = Field(..., description="Water temperature in degrees Celsius", json_schema_extra={"example": 29.4})
+    dissolved_oxygen_mg_l: float = Field(..., description="Dissolved oxygen in mg/L", json_schema_extra={"example": 4.6})
+    ph: float = Field(..., description="pH level of pond water", json_schema_extra={"example": 6.9})
+    ammonia_mg_l: float = Field(..., description="Ammonia level in mg/L", json_schema_extra={"example": 0.05})
+    transparency_cm: float = Field(..., description="Water transparency in cm", json_schema_extra={"example": 27.5})
+    feeding_score: float = Field(..., description="Feeding score (0.0 to 1.0)", json_schema_extra={"example": 0.98})
+    abnormal_behavior: int = Field(..., description="Abnormal behavior score (0 or 1)", json_schema_extra={"example": 0})
 
 class ObservationCreate(DailyReading):
-    pond_id: str = Field(..., description="Pond identifier e.g. Pond_A03", example="Pond_A03")
+    pond_id: str = Field(..., description="Pond identifier e.g. Pond_A03", json_schema_extra={"example": "Pond_A03"})
 
 class ObservationBulkCreate(BaseModel):
-    pond_id: str = Field(..., description="Pond identifier", example="Pond_A03")
+    pond_id: str = Field(..., description="Pond identifier", json_schema_extra={"example": "Pond_A03"})
     readings: List[DailyReading] = Field(..., description="List of daily readings to persist")
 
 class ObservationResponse(DailyReading):
@@ -71,11 +71,11 @@ class ObservationResponse(DailyReading):
 # PREDICTION SCHEMAS
 # ============================================================
 class PredictRequest(BaseModel):
-    pond_id: str = Field(..., description="Unique Identifier of the catfish pond", example="Pond_A03")
+    pond_id: str = Field(..., description="Unique Identifier of the catfish pond", json_schema_extra={"example": "Pond_A03"})
     readings: List[DailyReading] = Field(..., description="Exactly 7 daily readings in chronological order")
 
 class PredictPondRequest(BaseModel):
-    pond_id: str = Field(..., description="Pond identifier to run prediction on using stored observations", example="Pond_A03")
+    pond_id: str = Field(..., description="Pond identifier to run prediction on using stored observations", json_schema_extra={"example": "Pond_A03"})
     readings: Optional[List[DailyReading]] = Field(default=None, description="Optional explicit 7-day readings payload")
 
 class PredictResponse(BaseModel):

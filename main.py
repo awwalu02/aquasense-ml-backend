@@ -1,3 +1,4 @@
+import logging
 import os
 from typing import List, Optional
 from fastapi import FastAPI, HTTPException, Depends, status, Query
@@ -9,6 +10,8 @@ import models
 import schemas
 import services
 from ml_inference import ESCInferencePipeline
+
+logger = logging.getLogger("esc_api")
 
 # Initialize Database tables
 init_db()
@@ -104,6 +107,7 @@ def predict_outbreak(request: schemas.PredictRequest, db: Session = Depends(get_
             detail=str(val_err)
         )
     except Exception as err:
+        logger.exception("Error during legacy /predict inference: %s", err)
         raise HTTPException(
             status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
             detail="An error occurred during model inference."
@@ -165,9 +169,10 @@ def list_observations(
     date_from: Optional[str] = None,
     date_to: Optional[str] = None,
     limit: int = 500,
+    order: str = Query("asc", pattern="^(asc|desc)$"),
     db: Session = Depends(get_db)
 ):
-    return services.get_observations(db, pond_id=pond_id, date_from=date_from, date_to=date_to, limit=limit)
+    return services.get_observations(db, pond_id=pond_id, date_from=date_from, date_to=date_to, limit=limit, order=order)
 
 @app.get("/api/v1/ponds/{pond_id}/observations", response_model=List[schemas.ObservationResponse], summary="Get Pond Observations")
 def get_pond_observations(
@@ -175,9 +180,10 @@ def get_pond_observations(
     date_from: Optional[str] = None,
     date_to: Optional[str] = None,
     limit: int = 500,
+    order: str = Query("asc", pattern="^(asc|desc)$"),
     db: Session = Depends(get_db)
 ):
-    return services.get_observations(db, pond_id=pond_id, date_from=date_from, date_to=date_to, limit=limit)
+    return services.get_observations(db, pond_id=pond_id, date_from=date_from, date_to=date_to, limit=limit, order=order)
 
 
 # ============================================================
@@ -200,6 +206,7 @@ def generate_prediction_endpoint(req: schemas.PredictPondRequest, db: Session = 
     except ValueError as ve:
         raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail=str(ve))
     except Exception as e:
+        logger.exception("Error during /api/v1/predictions inference: %s", e)
         raise HTTPException(status_code=status.HTTP_500_INTERNAL_SERVER_ERROR, detail="An error occurred during prediction processing.")
 
 @app.get("/api/v1/predictions", response_model=List[schemas.PredictionRecordResponse], summary="List Historical Predictions")
